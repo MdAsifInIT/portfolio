@@ -310,11 +310,6 @@
   resolved "https://registry.yarnpkg.com/@fontsource-variable/anek-latin/-/anek-latin-6.0.2.tgz#7c3afbcc6c3a174136f2eb448b84ec525ad18c7d"
   integrity sha512-YEPUntjqx58JLWjWhIjgpalISoYa7hrwB2B8nDzC/c9OPBcc2S00zFG2xAV65XQiIoPlWjDtVNledq/LyHcLBA==
 
-"@fontsource/kalam@6.0.0":
-  version "6.0.0"
-  resolved "https://registry.yarnpkg.com/@fontsource/kalam/-/kalam-6.0.0.tgz#8392c21908f3996600a131f72ff4ee7a1b346e3a"
-  integrity sha512-qV6+Zc2RP8VnBJzlouNwpksFGiatWH66DVt7Vi0jdHjKPt+xi0UfgBGI02e6TkQ9CeWJ/UIrTkQxpbOzc8TI/Q==
-
 "@img/colour@^1.1.0":
   version "1.1.0"
   resolved "https://registry.yarnpkg.com/@img/colour/-/colour-1.1.0.tgz#b0c2c2fa661adf75effd6b4964497cd80010bb9d"

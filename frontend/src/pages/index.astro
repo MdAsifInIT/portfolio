@@ -1,6 +1,4 @@
 ---
-import FlowerDefs from '../components/FlowerDefs.astro';
-import Garland from '../components/Garland.astro';
 import Photo from '../components/Photo.astro';
 import Layout from '../layouts/Layout.astro';
 import {
@@ -18,7 +16,7 @@ import {
   team,
   work,
 } from '../../content/site.js';
-import { countMonths, formatMonth, formatPeriod, isValidOn, todayInIndia } from '../../lib/dates.js';
+import { formatMonth, formatPeriod, isValidOn, todayInIndia } from '../../lib/dates.js';
 
 const today = todayInIndia();
 const mailto = `mailto:${contact.email}`;
@@ -31,7 +29,6 @@ const activeCerts = certifications.filter((c) => isValidOn(c, today));
 <Layout isHome>
   <div id="top">
     <a class="skip-link" href="#main">{site.skipLink}</a>
-    <FlowerDefs />
 
     <header class="site-header">
       <a href="#top">{site.name}</a>
@@ -59,17 +56,13 @@ const activeCerts = certifications.filter((c) => isValidOn(c, today));
 
       <section class="journey" id="journey">
         <h2>{journey.heading}</h2>
-        <p class="lead">{journey.text}</p>
         <ol class="roles">
-          {roles.map((role, index) => (
+          {roles.map((role) => (
             <li class="role">
-              <Garland months={countMonths(role, today)} index={index} />
-              <div>
-                <h3>{role.title}</h3>
-                <p class="when">{formatPeriod(role)}</p>
-                <p>{role.text}</p>
-                <Photo photo={role.photo} slot="role" captioned />
-              </div>
+              <h3>{role.title}</h3>
+              <p class="when">{formatPeriod(role)}</p>
+              <p>{role.text}</p>
+              <Photo photo={role.photo} slot="role" captioned />
             </li>
           ))}
         </ol>

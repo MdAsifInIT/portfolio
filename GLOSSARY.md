@@ -8,10 +8,6 @@ The public story of Md Asif's career, talks and projects.
 One dated position Asif held at HCLTech.
 _Avoid_: Job, experience entry
 
-**Garland**:
-The drawing of one Role, with one flower for each calendar month it covers, counting the first and last.
-_Avoid_: Timeline bar, strand
-
 **Talk**:
 An event where Asif spoke or led a session.
 _Avoid_: Event, when Asif only attended

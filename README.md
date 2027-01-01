@@ -13,7 +13,7 @@ You need Node 22.23.4 or later (Node 24 LTS recommended) and Yarn 1.
 cd frontend
 yarn install --frozen-lockfile
 yarn dev      # http://localhost:4321
-yarn test     # flower counts and certification expiry
+yarn test     # role dates, certification expiry and photo files
 yarn build    # writes frontend/out/
 yarn verify   # checks built output for metadata, CSP, links and budgets
 ```
@@ -28,14 +28,14 @@ NEXT_PUBLIC_BASE_PATH=/portfolio/alpha yarn verify
 ## Change the content
 
 - All facts and copy live in `frontend/content/site.js`.
-- Photos live in `frontend/src/assets/photos/`. The repo is public, so only add photos that are cropped, have badges blurred and have their metadata removed.
-- Words with a fixed meaning here, such as Role and Garland, are in `GLOSSARY.md`.
+- Photos live in `frontend/src/assets/photos/`. The repo is public, so only add photos that are cropped, have no readable ID badges and have their metadata removed.
+- Words with a fixed meaning here, such as Role and Talk, are in `GLOSSARY.md`.
 
-Flower counts and expired certifications are worked out when the site is built. The next expiries are 18 and 24 March 2027, followed by 11 July 2027.
+Expired certifications are removed when the site is built. The next expiries are 18 and 24 March 2027, followed by 11 July 2027.
 
 ## Deploy
 
-`.github/workflows/deploy.yml` runs `yarn audit --level high`, `yarn test`, `yarn build`, and `yarn verify` on every push, then commits the result to `gh-pages`. It also runs on a schedule (`0 0 1,19,25 * *` UTC) so current-role flower counts and certification expiries stay up to date automatically.
+`.github/workflows/deploy.yml` runs `yarn audit --level high`, `yarn test`, `yarn build`, and `yarn verify` on every push, then commits the result to `gh-pages`. It also runs on a schedule (`0 0 1,19,25 * *` UTC) so expired certifications drop off automatically.
 
 | Branch | Goes to |
 | --- | --- |

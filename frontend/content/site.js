@@ -18,16 +18,13 @@ export const site = {
 
 export const hero = {
   heading: 'I build AI tools, then help people actually use them.',
-  text: "I'm a Forward Deployed Engineer and AI developer at HCLTech in Bengaluru. I started in Daltonganj, Jharkhand, and spent my first years packaging software by hand. Now I build the tools that take on that work.",
+  text: "I'm a Forward Deployed Engineer and AI developer at HCLTech in Bengaluru. I spent my first years here packaging software manually. Now I build tools to automate that work.",
   workLink: 'See my work',
   emailLink: 'Email me',
   photo: { file: 'aarohan-podium', alt: 'Asif speaking into two microphones at a podium, one hand raised to make a point' },
 };
 
-export const journey = {
-  heading: 'Daltonganj to Bengaluru',
-  text: 'Each garland is one role at HCLTech. Each flower is a month I spent in it.',
-};
+export const journey = { heading: 'From Jharkhand to Karnataka' };
 
 // Leave out `end` for the current role.
 export const roles = [
@@ -35,22 +32,22 @@ export const roles = [
     title: 'Scholar',
     start: '2022-11',
     end: '2023-04',
-    text: 'Learned networking and Active Directory in Daltonganj, a few months after finishing school.',
+    text: "Joined HCLTech's training programme a few months after finishing school. Learned networking and Active Directory.",
     photo: {
       file: 'school-award',
       alt: 'Asif accepting an award from a teacher in front of a school banner, with another teacher beside them',
-      caption: '2022, MK DAV Public School',
+      caption: 'At MK DAV Public School, 2022',
     },
   },
   {
     title: 'Intern',
     start: '2023-07',
     end: '2023-11',
-    text: 'Moved to Bengaluru and packaged my first applications.',
+    text: 'Moved to Bengaluru, Karnataka, and packaged my first applications.',
     photo: {
       file: 'first-days-canteen',
       alt: 'Asif in a blue shirt and lanyard, standing among orange chairs in an empty office canteen',
-      caption: 'First days on campus',
+      caption: 'My first days on the HCLTech campus',
     },
   },
   {
@@ -68,7 +65,7 @@ export const roles = [
     title: 'AI Engineer',
     start: '2025-03',
     end: '2026-10',
-    text: 'Worked in the Application Packaging Factory (APF), where I built AI tools for the work I used to do by hand.',
+    text: 'Worked in the Application Packaging Factory, where I built AI tools for the work I used to do manually.',
     photo: {
       file: 'hackathon-desk',
       alt: 'Two laptops and a black HCLTech bottle on a desk mat printed with a world map',
@@ -76,9 +73,9 @@ export const roles = [
     },
   },
   {
-    title: 'FDE and AI Developer',
+    title: 'Forward Deployed Engineer and AI Developer',
     start: '2026-11',
-    text: 'Joined the AI Adoption CoE, where I build AI agents and help teams put them to use.',
+    text: 'Joined the AI Adoption Centre of Excellence, where I build AI agents and help teams use them.',
     photo: {
       file: 'devday-team',
       alt: 'Asif and four colleagues giving a thumbs up in front of an OpenAI DevDay Exchange wall',
@@ -88,20 +85,20 @@ export const roles = [
 ];
 
 export const stage = {
-  heading: 'On stage and in the room',
+  heading: 'Talks and events',
   quote: 'No matter how smart AI gets, human judgment will always be needed.',
 };
 
 export const talks = [
   {
     name: 'Aarohan 2026',
-    text: "I spoke at the AI Masterclass about how AI fits into everyday work, and what I'd tell students who are starting out now.",
+    text: "Aarohan is an HCLTech event that helps students plan their early careers. I spoke at its AI Masterclass about how AI fits into everyday work, and what I'd tell students who are starting out now.",
     when: 'Bengaluru, 3 November 2026',
-    photo: { file: 'aarohan-stage', alt: 'Asif standing behind the Aarohan podium with a bright blue screen behind' },
+    photo: { file: 'aarohan-stage', alt: 'Asif standing behind the Aarohan podium in front of a bright blue screen' },
   },
   {
     name: 'DFS Black Belt 2.0',
-    text: 'Co-led a session on OpenAI for Digital Foundation Services (DFS) leaders.',
+    text: 'Co-led a session about OpenAI for leaders in Digital Foundation Services (DFS).',
     when: 'December 2026',
     photo: { file: 'blackbelt-group', alt: 'Asif and four colleagues standing in front of a projector screen after the session' },
   },
@@ -129,7 +126,7 @@ export const work = { heading: "Things I've built", codeLink: 'View code', priva
 export const projects = [
   {
     name: 'Self-Evolving Transpiler',
-    text: "Turns old VBScript installers into modern PowerShell. Known patterns follow fixed rules. When it meets something new, it suggests a rule, and a person approves it before it's used again.",
+    text: "Turns old VBScript installers into modern PowerShell. It converts known patterns using fixed rules. When it finds something new, it suggests a rule, and a person approves it before it's used.",
     private: true,
     photo: {
       file: 'project-transpiler',
@@ -138,7 +135,7 @@ export const projects = [
   },
   {
     name: 'Serenity',
-    text: 'An IT support desk where AI takes the first call by voice or text and hands over when a request needs a person. Every verified fix can become an approved article that helps with the next request.',
+    text: 'An IT support desk where AI answers first, by voice or text, and hands the request to a person when needed. Every verified fix can become an approved article that helps with the next request.',
     private: true,
     status: 'Working proof of concept, private code',
     photo: {
@@ -173,7 +170,7 @@ export const projects = [
   },
   {
     name: 'AICP',
-    text: 'Short for AI CoPackager. AI helps plan each Windows package, fixed templates build it, and it gets tested before release.',
+    text: 'Short for AI CoPackager. AI helps plan each Windows package, which is then built from fixed templates and tested before release.',
     private: true,
   },
   {
@@ -194,7 +191,7 @@ export const team = {
     {
       file: 'diwali-team',
       alt: 'Asif and five colleagues holding red gift boxes under strings of marigolds and a Happy Diwali banner',
-      caption: "Diwali, and the garlands you've been scrolling past",
+      caption: 'Diwali at the office',
     },
     {
       file: 'aarohan-group',

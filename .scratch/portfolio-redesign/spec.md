@@ -1,5 +1,7 @@
 # Portfolio redesign
 
+The colours, Journey layout and some copy are replaced by `.scratch/indigo-redesign/spec.md`.
+
 Status: ready-for-agent
 
 Chosen design: `photo-journal`, picked by Asif on 1 January 2027.

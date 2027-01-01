@@ -83,7 +83,7 @@ test('HTML, JS, font, and AVIF payload budgets are respected', () => {
   assert.ok(jsBytes < 3 * 1024, `Total JS too large: ${jsBytes} bytes`);
 
   const woff2Files = allFiles.filter((f) => extname(f) === '.woff2');
-  assert.equal(woff2Files.length, 2, `Expected exactly 2 Latin woff2 files, got ${woff2Files.length}`);
+  assert.equal(woff2Files.length, 1, `Expected exactly 1 Latin woff2 file, got ${woff2Files.length}`);
 
   const heroEntry = photos['aarohan-podium'];
   assert.ok(heroEntry, 'Hero entry missing in photo manifest');
@@ -102,7 +102,7 @@ test('HTML, JS, font, and AVIF payload budgets are respected', () => {
   assert.ok(desktopAvifTotal < 600 * 1024, `Total 15-photo AVIF set exceeds 600 KB: ${desktopAvifTotal} bytes`);
 });
 
-test('all 15 photos use responsive <picture>, hero is eager/sync, garlands use 1 SVG per role, JSON-LD is valid', () => {
+test('all 15 photos use responsive <picture>, hero is eager/sync, JSON-LD is valid', () => {
   const html = readFileSync(join(OUT, 'index.html'), 'utf8');
   const pictures = [...html.matchAll(/<picture>[\s\S]*?<\/picture>/gi)];
   assert.equal(pictures.length, 15, `Expected 15 responsive <picture> elements, found ${pictures.length}`);
@@ -124,13 +124,6 @@ test('all 15 photos use responsive <picture>, hero is eager/sync, garlands use 1
   for (const [img] of otherImgs) {
     assert.match(img, /loading="lazy"/);
     assert.match(img, /decoding="async"/);
-  }
-
-  const garlands = [...html.matchAll(/<div class="garland"[^>]*>([\s\S]*?)<\/div>/gi)];
-  assert.equal(garlands.length, 5);
-  for (const [, inner] of garlands) {
-    const svgs = [...inner.matchAll(/<svg\b/gi)];
-    assert.equal(svgs.length, 1, 'Each garland must render a single <svg>');
   }
 
   const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);

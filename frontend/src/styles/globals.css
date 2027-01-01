@@ -1,4 +1,3 @@
-@import '@fontsource/kalam/latin-400.css';
 @import '../generated/photo-colors.css';
 
 @font-face {
@@ -13,13 +12,15 @@
 
 :root {
   --font-anek: 'Anek Latin Variable';
-  --font-kalam: 'Kalam';
-  --marigold: #f9b418;
-  --maroon: #5a0e26;
-  --pink-text: #b82268;
-  --pink-wash: #f6d3e1;
-  --leaf: #1e5a3c;
-  --ink: #2b0a14;
+  --indigo: #22337a;
+  --indigo-deep: #18234f;
+  --sky: #d9e2f2;
+  --sky-bright: #c6d5f7;
+  --sky-line: #aebbd8;
+  --brick: #a63a2b;
+  --blush: #f3ddd6;
+  --ink: #171c30;
+  --soft: #535b75;
   --page: 1440px;
   /* Side padding that also keeps content to --page on wide screens. */
   --gutter: max(clamp(20px, 5vw, 80px), (100% - var(--page)) / 2);
@@ -82,12 +83,12 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--maroon);
+  outline: 3px solid var(--indigo);
   outline-offset: 4px;
 }
 
 .stage :focus-visible {
-  outline-color: var(--marigold);
+  outline-color: var(--sky-bright);
 }
 
 main:focus {
@@ -97,19 +98,19 @@ main:focus {
 h1,
 h2 {
   font-stretch: 78%;
-  font-weight: 750;
-  line-height: 0.9;
+  font-weight: 650;
+  line-height: 0.95;
   letter-spacing: -0.015em;
-  color: var(--maroon);
+  color: var(--indigo);
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(56px, 8.3vw, 128px);
+  font-size: clamp(52px, 7.8vw, 112px);
 }
 
 h2 {
-  font-size: clamp(52px, 7vw, 104px);
+  font-size: clamp(44px, 5.9vw, 84px);
 }
 
 h3 {
@@ -119,16 +120,17 @@ h3 {
   line-height: 1.1;
 }
 
-/* Handwritten captions, places and dates */
+/* Captions, places and dates */
 .note {
   margin-top: 10px;
-  font: 400 19px/1.3 var(--font-kalam), cursive;
-  color: var(--maroon);
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--soft);
 }
 
 .when {
   font-weight: 600;
-  color: var(--pink-text);
+  color: var(--brick);
 }
 
 .skip-link {
@@ -137,7 +139,7 @@ h3 {
   top: 12px;
   left: 12px;
   padding: 10px 18px;
-  background: var(--maroon);
+  background: var(--indigo);
   color: #fff;
   font-weight: 600;
 }
@@ -149,10 +151,6 @@ h3 {
   padding: 0;
   overflow: hidden;
   white-space: nowrap;
-}
-
-.flower-defs {
-  position: absolute;
 }
 
 .stage,
@@ -172,7 +170,7 @@ h3 {
   justify-content: space-between;
   gap: 4px 20px;
   padding: 24px var(--gutter) 0;
-  background: var(--marigold);
+  background: var(--sky);
   font-weight: 600;
 }
 
@@ -196,7 +194,7 @@ h3 {
   gap: 56px;
   align-items: end;
   padding: 52px var(--gutter) 0;
-  background: var(--marigold);
+  background: var(--sky);
 }
 
 .hero-text {
@@ -220,7 +218,7 @@ h3 {
 
 .button {
   padding: 14px 24px;
-  background: var(--maroon);
+  background: var(--indigo);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
@@ -230,7 +228,7 @@ h3 {
   background: var(--ink);
 }
 
-/* The photo hangs over the edge of the marigold. */
+/* The photo hangs over the edge of the hero background. */
 .hero-photo {
   margin-bottom: -64px;
 }
@@ -238,8 +236,6 @@ h3 {
 .hero-photo img {
   aspect-ratio: 1 / 1.02;
   object-position: 58% 50%;
-  border: 1px solid rgb(43 10 20 / 0.12);
-  box-shadow: 0 18px 40px rgb(43 10 20 / 0.16);
 }
 
 /* Journey */
@@ -248,29 +244,15 @@ h3 {
   padding: 130px var(--gutter) 110px;
 }
 
-.lead {
-  max-width: 36em;
-  margin-top: 22px;
-  font-size: 22px;
-}
-
+/* Roles stack on small screens and in print. Wider screens get the five columns below. */
 .roles {
   display: grid;
-  grid-template-columns: 0.9fr 0.9fr 1.1fr 1.25fr 0.95fr;
-  gap: 34px;
-  margin-top: 64px;
-  border-top: 5px solid var(--leaf);
+  gap: 46px;
+  margin-top: 44px;
 }
 
-.garland {
-  margin-bottom: 18px;
-  padding-left: 4px;
-}
-
-.garland svg {
-  display: block;
-  width: 30px;
-  height: auto;
+.role h3 {
+  font-size: clamp(21px, 1.8vw, 26px);
 }
 
 .role p {
@@ -280,16 +262,17 @@ h3 {
 }
 
 .role .when {
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
 .role figure {
+  max-width: 520px;
   margin-top: 22px;
 }
 
 .role img {
-  height: 230px;
-  border: 1px solid rgb(43 10 20 / 0.08);
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgb(23 28 48 / 0.08);
 }
 
 .role [data-photo='school-award'] {
@@ -297,31 +280,42 @@ h3 {
 }
 
 .role [data-photo='first-days-canteen'] {
-  height: 300px;
-  object-position: 50% 40%;
-}
-
-.role [data-photo='volunteering'] {
-  height: 210px;
-  object-position: 50% 60%;
+  object-position: 50% 25%;
 }
 
 .role [data-photo='devday-team'] {
-  height: 330px;
-  object-position: 50% 75%;
+  object-position: 50% 62%;
+}
+
+/* Each role shares the same four rows, so titles, dates, text and photos line up across columns. */
+@media screen and (width > 1100px) {
+  .roles {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 28px;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 2px solid var(--indigo);
+  }
+
+  .role {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
 }
 
 /* Talks and events */
 
 .stage {
   padding: 110px var(--gutter);
-  background: var(--maroon);
+  background: var(--indigo-deep);
   color: #fff;
 }
 
 .stage h2,
 .stage .note {
-  color: var(--marigold);
+  color: var(--sky-bright);
 }
 
 .main-talk {
@@ -349,9 +343,11 @@ h3 {
 }
 
 .main-talk blockquote {
-  max-width: 19em;
+  max-width: 17em;
   margin-bottom: 44px;
-  font: 400 34px/1.3 var(--font-kalam), cursive;
+  font-size: 36px;
+  font-stretch: 88%;
+  line-height: 1.22;
 }
 
 .occasions {
@@ -403,15 +399,14 @@ h3 {
 
 .screenshot {
   padding: 36px;
-  background: var(--marigold);
+  background: var(--sky);
 }
 
 .screenshot-frame {
   border: 1px solid rgb(0 0 0 / 0.1);
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   background: #fff;
-  box-shadow: 0 14px 36px rgb(43 10 20 / 0.14);
 }
 
 .screenshot img {
@@ -425,12 +420,12 @@ h3 {
 
 .project:nth-of-type(even) .screenshot {
   order: 1;
-  background: var(--pink-wash);
+  background: var(--blush);
 }
 
 .work .code {
   font-weight: 600;
-  color: var(--leaf);
+  color: var(--brick);
 }
 
 .project-list {
@@ -442,7 +437,7 @@ h3 {
 
 .project-list li {
   padding: 22px 0;
-  border-top: 2px solid var(--marigold);
+  border-top: 1px solid var(--sky-line);
 }
 
 .project-list p {
@@ -468,7 +463,7 @@ h3 {
 
 .team-photos img {
   height: 280px;
-  border: 1px solid rgb(43 10 20 / 0.08);
+  border: 1px solid rgb(23 28 48 / 0.08);
 }
 
 .team-photos [data-photo='christmas-selfie'] {
@@ -493,7 +488,7 @@ h3 {
 }
 
 .certifications h2 {
-  font-size: 60px;
+  font-size: clamp(40px, 3.9vw, 56px);
 }
 
 .certifications ul {
@@ -516,16 +511,16 @@ h3 {
 
 .contact {
   padding: 100px var(--gutter) 44px;
-  background: var(--marigold);
+  background: var(--sky);
 }
 
 .contact .email {
   display: inline-block;
   margin: 28px 0 64px;
-  font-size: clamp(28px, 4.2vw, 60px);
+  font-size: clamp(28px, 3.6vw, 52px);
   font-stretch: 82%;
   font-weight: 600;
-  color: var(--maroon);
+  color: var(--indigo);
 }
 
 .contact ul {
@@ -549,7 +544,7 @@ h3 {
 }
 
 .lightbox::backdrop {
-  background: rgb(43 10 20 / 0.88);
+  background: rgb(23 28 48 / 0.88);
 }
 
 .lightbox-inner {
@@ -561,20 +556,20 @@ h3 {
 
 .lightbox-close {
   padding: 8px 16px;
-  border: 2px solid var(--marigold);
-  background: var(--maroon);
+  border: 2px solid var(--sky-bright);
+  background: var(--indigo);
   color: #fff;
   font: 600 16px/1.2 var(--font-anek), sans-serif;
   cursor: pointer;
 }
 
 .lightbox-close:hover {
-  background: var(--marigold);
+  background: var(--sky);
   color: var(--ink);
 }
 
 .lightbox-close:focus-visible {
-  outline: 3px solid var(--marigold);
+  outline: 3px solid var(--sky-bright);
   outline-offset: 4px;
 }
 
@@ -591,12 +586,12 @@ h3 {
   max-height: 78vh;
   object-fit: contain;
   border: 1px solid rgb(255 255 255 / 0.16);
-  background: #1a060c;
+  background: #0d1226;
 }
 
 .lightbox-caption {
   max-width: 48em;
-  color: var(--marigold);
+  color: var(--sky-bright);
   text-align: center;
 }
 
@@ -610,7 +605,7 @@ h3 {
   gap: 30px;
   min-height: 100vh;
   padding: 60px var(--gutter);
-  background: var(--marigold);
+  background: var(--sky);
 }
 
 .not-found p {
@@ -618,41 +613,7 @@ h3 {
   font-size: 23px;
 }
 
-/* Below this width the garlands hang beside their role instead of above it. */
 @media (max-width: 1100px) {
-  .roles {
-    grid-template-columns: 1fr;
-    gap: 46px;
-    margin-top: 44px;
-    border: 0;
-  }
-
-  .role {
-    display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
-    column-gap: 16px;
-    align-items: start;
-  }
-
-  .garland {
-    margin: 0;
-    padding: 0;
-    border-top: 4px solid var(--leaf);
-  }
-
-  .garland svg {
-    width: 24px;
-  }
-
-  .role figure {
-    max-width: 520px;
-  }
-
-  /* The crop is wider here, so move it up to keep everyone's head in. */
-  .role [data-photo='devday-team'] {
-    object-position: 50% 52%;
-  }
-
   /* After un-mirroring the selfie, Asif stands on the left. */
   .team-photos [data-photo='christmas-selfie'] {
     object-position: 15% 50%;
@@ -732,10 +693,6 @@ h3 {
 }
 
 @media print {
-  * {
-    box-shadow: none !important;
-  }
-
   body,
   .site-header,
   .hero,

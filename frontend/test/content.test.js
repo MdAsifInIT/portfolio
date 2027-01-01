@@ -4,22 +4,11 @@ import { join } from 'node:path';
 import test from 'node:test';
 import sharp from 'sharp';
 import { certifications, events, hero, projects, roles, talks, team } from '../content/site.js';
-import { countMonths, formatPeriod, isValidOn, todayInIndia } from '../lib/dates.js';
+import { formatPeriod, isValidOn, todayInIndia } from '../lib/dates.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const PHOTOS_DIR = join(ROOT, 'src/assets/photos');
-const role = (title) => roles.find((r) => r.title === title);
 const ai102 = certifications.find((c) => c.name.includes('AI-102'));
-
-test('each past role has one flower per calendar month, first and last included', () => {
-  const counts = ['Scholar', 'Intern', 'Analyst', 'AI Engineer'].map((t) => countMonths(role(t), '2027-01-01'));
-  assert.deepEqual(counts, [6, 5, 17, 20]);
-});
-
-test('the current role is counted up to the build month', () => {
-  assert.equal(countMonths(role('FDE and AI Developer'), '2027-01-01'), 3);
-  assert.equal(countMonths(role('FDE and AI Developer'), '2027-02-01'), 4);
-});
 
 test('role dates read like the spec', () => {
   assert.deepEqual(roles.map(formatPeriod), [
@@ -27,7 +16,7 @@ test('role dates read like the spec', () => {
     'Jul to Nov 2023',
     'Nov 2023 to Mar 2025',
     'Mar 2025 to Oct 2026',
-    'Nov 2026 to now',
+    'Nov 2026 to present',
   ]);
 });
 
