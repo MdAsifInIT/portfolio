@@ -1,75 +1,43 @@
-# Developer Portfolio
+# Portfolio
 
-Modern, responsive developer portfolio built with React and Tailwind. All content is editable via a single config file.
+Md Asif's personal site: one page about where he started, what he builds and where he speaks. It is a static Next.js export on GitHub Pages.
 
-## Features
+- Live: https://mdasifinit.github.io/portfolio/
+- Preview: https://mdasifinit.github.io/portfolio/alpha/
 
-- Single source of truth: `frontend/src/data/mock.js`
-- Toggle sections (hero, projects, open source, about, footer)
-- Filterable projects + featured flag
-- GitHub repo showcase + contributions list
-- Timeline (experience & education)
-- Contact modal + floating button
-- Responsive layout, accessible animations, and defensive browser fallbacks
+## Run it
 
-## Quick Start
-
-```bash
-git clone <repo-url>
-cd <repo>
-cd frontend
-yarn install
-yarn start
-```
-
-## Customize Content
-
-Edit `frontend/src/data/mock.js` for:
-
-- sections visibility
-- navigation items
-- personalInfo, socialLinks
-- projects, openSourceRepos, skills, timeline, contributions
-
-Example toggle:
-
-```js
-sections: { showHero: true, showProjects: true, showOpenSource: false }
-```
-
-Add a project:
-
-```js
-{ id: 7, title: "Project", category: "Apps", techStack: ["React"], featured: true }
-```
-
-## Deploy (GitHub Pages)
-
-Set `homepage` in `frontend/package.json`, push `main`, enable Pages (GitHub Actions).
-
-Manual build:
+You need Node 20.9 or later and Yarn 1.
 
 ```bash
 cd frontend
-yarn build
+yarn install --frozen-lockfile
+yarn dev      # http://localhost:3000
+yarn test     # flower counts and certification expiry
+yarn build    # writes frontend/out/
 ```
 
-Deploy the `build` folder.
+To check the build the way GitHub Pages serves it, set the base path and serve `out/` from that path:
 
-## Styling
+```bash
+NEXT_PUBLIC_BASE_PATH=/portfolio/alpha yarn build
+```
 
-Adjust Tailwind classes in components (Hero, Projects, Header). Primary accent uses `bg-blue-600` / `text-blue-600`.
+## Change the content
 
-## Tech Stack
+- All facts and copy live in `frontend/content/site.js`.
+- Photos live in `frontend/photos/`. The repo is public, so only add photos that are cropped, have badges blurred and have their metadata removed.
+- Words with a fixed meaning here, such as Role and Garland, are in `GLOSSARY.md`.
 
-React 18 - React Router - Tailwind CSS - Lucide Icons - clsx + tailwind-merge
+Flower counts and expired certifications are worked out when the site is built. Rebuild after a certification expires, or it stays on the live page. The next expiries are 18 and 24 March 2027.
 
-## Scripts
+## Deploy
 
-`yarn start` dev, `yarn build` prod, `yarn test` tests
+`.github/workflows/deploy.yml` builds on every push and commits the result to `gh-pages`.
 
-## License
+| Branch | Goes to |
+| --- | --- |
+| `alpha` | `/portfolio/alpha/` |
+| `main` | `/portfolio/`, the live site |
 
-MIT
-
-Built with React.
+You can rebuild without a commit by running the workflow by hand from the Actions tab.

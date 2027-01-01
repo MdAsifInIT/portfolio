@@ -1,7 +1,7 @@
 # Clear the old site
 
 Type: task
-Status: ready-for-agent
+Status: resolved
 Blocked by: none
 
 Delete `backend/` and everything in `frontend/` except the files the new app reuses. Start a minimal Next.js app with pinned versions and a fresh lockfile.
