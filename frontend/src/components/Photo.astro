@@ -1,0 +1,61 @@
+---
+import { photos } from '../generated/photos.js';
+
+export const SLOT_SIZES = {
+  hero: '(max-width:800px) 92vw,min(46vw,660px)',
+  role: '(max-width:1100px) min(88vw,520px),min(22vw,310px)',
+  'main-talk': '(max-width:800px) 92vw,min(42vw,600px)',
+  occasion: '(max-width:800px) 92vw,min(34vw,490px)',
+  screenshot: '(max-width:800px) 84vw,min(54vw,760px)',
+  'team-main': '(max-width:800px) 92vw,min(54vw,780px)',
+  'team-sub': '(max-width:800px) 92vw,min(40vw,570px)',
+};
+
+const { photo, slot = 'occasion', eager = false, captioned = false } = Astro.props;
+const asset = photos[photo.file];
+if (!asset) throw new Error(`Unknown photo "${photo.file}"`);
+
+const sizes = SLOT_SIZES[slot] ?? SLOT_SIZES.occasion;
+const toSrcSet = (map) => asset.widths.map((w) => `${map[w]} ${w}w`).join(',');
+const avifSrcSet = toSrcSet(asset.avif);
+const webpSrcSet = toSrcSet(asset.webp);
+---
+
+{captioned ? (
+  <figure>
+    <button type="button" class="photo-trigger" data-caption={photo.caption || undefined}>
+      <picture>
+        <source type="image/avif" srcset={avifSrcSet} sizes={sizes} />
+        <source type="image/webp" srcset={webpSrcSet} sizes={sizes} />
+        <img
+          src={asset.fallback}
+          width={asset.width}
+          height={asset.height}
+          alt={photo.alt}
+          data-photo={photo.file}
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? 'high' : undefined}
+          decoding={eager ? 'sync' : 'async'}
+        />
+      </picture>
+    </button>
+    {photo.caption && <figcaption class="note">{photo.caption}</figcaption>}
+  </figure>
+) : (
+  <button type="button" class="photo-trigger">
+    <picture>
+      <source type="image/avif" srcset={avifSrcSet} sizes={sizes} />
+      <source type="image/webp" srcset={webpSrcSet} sizes={sizes} />
+      <img
+        src={asset.fallback}
+        width={asset.width}
+        height={asset.height}
+        alt={photo.alt}
+        data-photo={photo.file}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        decoding={eager ? 'sync' : 'async'}
+      />
+    </picture>
+  </button>
+)}

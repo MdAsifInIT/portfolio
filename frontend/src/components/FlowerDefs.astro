@@ -1,0 +1,40 @@
+---
+const ring = (petals, distance, size, turn) =>
+  Array.from({ length: petals }, (_, i) => {
+    const angle = (i / petals) * 2 * Math.PI + turn;
+    return {
+      cx: +(15 + distance * Math.cos(angle)).toFixed(2),
+      cy: +(15 + distance * Math.sin(angle)).toFixed(2),
+      r: size,
+    };
+  });
+
+const outer = ring(11, 10, 3.9, 0);
+const inner = ring(7, 5, 3.4, 0.4);
+const variants = [
+  { id: 'm', outer: '#F0A400', inner: '#FFCB3D' },
+  { id: 'p', outer: '#BF2470', inner: '#E8559A' },
+  { id: 'r', outer: '#AE1526', inner: '#DB3B45' },
+];
+---
+
+<svg class="flower-defs" width="0" height="0" aria-hidden="true">
+  <defs>
+    <g id="fo">
+      <circle cx="15" cy="15" r="11" />
+      {outer.map((c) => <circle cx={c.cx} cy={c.cy} r={c.r} />)}
+    </g>
+    <g id="fi">
+      {inner.map((c) => <circle cx={c.cx} cy={c.cy} r={c.r} />)}
+    </g>
+    {variants.map((v) => (
+      <g id={v.id}>
+        <use href="#fo" fill={v.outer} />
+        <use href="#fi" fill={v.inner} />
+        <circle cx="15" cy="15" r="2.6" fill={v.outer} />
+      </g>
+    ))}
+    <g id="mp"><use href="#m" /><use href="#p" y="23" /></g>
+    <g id="mr"><use href="#m" /><use href="#r" y="23" /></g>
+  </defs>
+</svg>

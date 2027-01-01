@@ -5,10 +5,12 @@ on:
     branches:
       - main
       - alpha
+  # Keeps current-role garlands and certification expiries (18 Mar 2027, 24 Mar 2027, 11 Jul 2027) accurate automatically.
+  schedule:
+    - cron: '0 0 1,19,25 * *'
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: "pages"
@@ -17,22 +19,19 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
-
-      - name: Checkout Pages branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: gh-pages
-          path: pages-dist
-          fetch-depth: 1
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'yarn'
           cache-dependency-path: frontend/yarn.lock
 
@@ -40,11 +39,32 @@ jobs:
         working-directory: ./frontend
         run: yarn install --frozen-lockfile
 
+      - name: Audit dependencies
+        working-directory: ./frontend
+        run: yarn audit --level high
+
+      - name: Run tests
+        working-directory: ./frontend
+        run: yarn test
+
       - name: Build
         working-directory: ./frontend
         run: yarn build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ github.ref_name == 'alpha' && '/portfolio/alpha' || '/portfolio' }}
+
+      - name: Verify build output
+        working-directory: ./frontend
+        run: yarn verify
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ github.ref_name == 'alpha' && '/portfolio/alpha' || '/portfolio' }}
+
+      - name: Checkout Pages branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: pages-dist
+          fetch-depth: 1
 
       - name: Prepare Pages files
         shell: bash

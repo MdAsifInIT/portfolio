@@ -1,0 +1,92 @@
+---
+import anekLatinWoff2 from '@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2?url';
+import { contact, hero, site } from '../../content/site.js';
+import { absoluteUrl, basePath } from '../../lib/urls.js';
+import { photos } from '../generated/photos.js';
+import { SLOT_SIZES } from '../components/Photo.astro';
+import '../styles/globals.css';
+
+const { title = site.title, description = site.description, isHome = false } = Astro.props;
+const isAlpha = basePath.endsWith('/alpha');
+
+const csp = [
+  "default-src 'none'",
+  "img-src 'self' data:",
+  "style-src 'self'",
+  "font-src 'self'",
+  "script-src 'self'",
+  "base-uri 'self'",
+  "form-action 'none'",
+  "object-src 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+
+const heroAsset = isHome ? photos[hero.photo.file] : null;
+const heroAvifSrcSet = heroAsset
+  ? heroAsset.widths.map((w) => `${heroAsset.avif[w]} ${w}w`).join(',')
+  : null;
+
+const personSchema = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: site.name,
+      url: absoluteUrl('/'),
+      jobTitle: 'Forward Deployed Engineer and AI Developer',
+      worksFor: { '@type': 'Organization', name: 'HCLTech' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+      email: `mailto:${contact.email}`,
+      sameAs: contact.links.map((l) => l.url),
+    }
+  : null;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#F9B418" />
+    {isAlpha && <meta name="robots" content="noindex, nofollow" />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${basePath}/icon.svg`} />
+    <link rel="preload" as="font" type="font/woff2" href={anekLatinWoff2} crossorigin />
+    {isHome && heroAvifSrcSet && (
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        imagesrcset={heroAvifSrcSet}
+        imagesizes={SLOT_SIZES.hero}
+        fetchpriority="high"
+      />
+    )}
+    {isHome && (
+      <>
+        <link rel="canonical" href={absoluteUrl('/')} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_IN" />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:url" content={absoluteUrl('/')} />
+        <meta property="og:title" content={site.title} />
+        <meta property="og:description" content={site.description} />
+        <meta property="og:image" content={absoluteUrl('/share.jpg')} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={site.shareImageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={site.title} />
+        <meta name="twitter:description" content={site.description} />
+        <meta name="twitter:image" content={absoluteUrl('/share.jpg')} />
+        <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+      </>
+    )}
+  </head>
+  <body>
+    <slot />
+    {isHome && <script type="module" src={`${basePath}/lightbox.js`} />}
+  </body>
+</html>

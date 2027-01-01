@@ -1,0 +1,231 @@
+---
+import FlowerDefs from '../components/FlowerDefs.astro';
+import Garland from '../components/Garland.astro';
+import Photo from '../components/Photo.astro';
+import Layout from '../layouts/Layout.astro';
+import {
+  certifications,
+  certified,
+  contact,
+  events,
+  hero,
+  journey,
+  projects,
+  roles,
+  site,
+  stage,
+  talks,
+  team,
+  work,
+} from '../../content/site.js';
+import { countMonths, formatMonth, formatPeriod, isValidOn, todayInIndia } from '../../lib/dates.js';
+
+const today = todayInIndia();
+const mailto = `mailto:${contact.email}`;
+const [mainTalk, ...otherTalks] = talks;
+const featuredProjects = projects.filter((p) => p.photo);
+const listedProjects = projects.filter((p) => !p.photo);
+const activeCerts = certifications.filter((c) => isValidOn(c, today));
+---
+
+<Layout isHome>
+  <div id="top">
+    <a class="skip-link" href="#main">{site.skipLink}</a>
+    <FlowerDefs />
+
+    <header class="site-header">
+      <a href="#top">{site.name}</a>
+      <nav aria-label="Sections">
+        {site.nav.map(({ label, href }) => (
+          <a href={href}>{label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero">
+        <div class="hero-text">
+          <h1>{hero.heading}</h1>
+          <p>{hero.text}</p>
+          <div class="hero-links">
+            <a class="button" href="#work">{hero.workLink}</a>
+            <a href={mailto}>{hero.emailLink}</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <Photo photo={hero.photo} slot="hero" eager />
+        </div>
+      </section>
+
+      <section class="journey" id="journey">
+        <h2>{journey.heading}</h2>
+        <p class="lead">{journey.text}</p>
+        <ol class="roles">
+          {roles.map((role, index) => (
+            <li class="role">
+              <Garland months={countMonths(role, today)} index={index} />
+              <div>
+                <h3>{role.title}</h3>
+                <p class="when">{formatPeriod(role)}</p>
+                <p>{role.text}</p>
+                <Photo photo={role.photo} slot="role" captioned />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="stage" id="talks">
+        <h2>{stage.heading}</h2>
+        <article class="main-talk">
+          <Photo photo={mainTalk.photo} slot="main-talk" />
+          <div>
+            <blockquote>“{stage.quote}”</blockquote>
+            <h3>{mainTalk.name}</h3>
+            <p>{mainTalk.text}</p>
+            <p class="note">{mainTalk.when}</p>
+          </div>
+        </article>
+        <div class="occasions">
+          {otherTalks.map((talk) => (
+            <article>
+              <Photo photo={talk.photo} slot="occasion" />
+              <h3>{talk.name}</h3>
+              <p>{talk.text}</p>
+              <p class="note">{talk.when}</p>
+            </article>
+          ))}
+          {events.map((event) => {
+            const [mainPhoto, ...otherPhotos] = event.photos;
+            return (
+              <>
+                <article>
+                  <Photo photo={mainPhoto} slot="occasion" />
+                  <h3>{event.name}</h3>
+                  <p>{event.text}</p>
+                  <p class="note">{event.when}</p>
+                </article>
+                {otherPhotos.map((photo) => (
+                  <Photo photo={photo} slot="occasion" captioned />
+                ))}
+              </>
+            );
+          })}
+        </div>
+      </section>
+
+      <section class="work" id="work">
+        <h2>{work.heading}</h2>
+        {featuredProjects.map((project) => (
+          <article class="project">
+            <div class="screenshot">
+              <div class="screenshot-frame">
+                <Photo photo={project.photo} slot="screenshot" />
+              </div>
+            </div>
+            <div>
+              <h3>{project.name}</h3>
+              <p>{project.text}</p>
+              <p class="code">
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    aria-label={`${work.codeLink} for ${project.name}`}
+                    rel="noopener noreferrer"
+                    referrerpolicy="no-referrer"
+                  >
+                    {work.codeLink}
+                  </a>
+                ) : (
+                  (project.status ?? work.privateCode)
+                )}
+              </p>
+            </div>
+          </article>
+        ))}
+        <ul class="project-list">
+          {listedProjects.map((project) => (
+            <li>
+              <div>
+                <h3>{project.name}</h3>
+                <p>{project.text}</p>
+                <p class="code">
+                  {project.url ? (
+                    <a
+                      href={project.url}
+                      aria-label={`${work.codeLink} for ${project.name}`}
+                      rel="noopener noreferrer"
+                      referrerpolicy="no-referrer"
+                    >
+                      {work.codeLink}
+                    </a>
+                  ) : (
+                    (project.status ?? work.privateCode)
+                  )}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="team">
+        <h2>{team.heading}</h2>
+        <div class="team-photos">
+          {team.photos.map((photo, index) => (
+            <Photo photo={photo} slot={index === 0 ? 'team-main' : 'team-sub'} captioned />
+          ))}
+        </div>
+      </section>
+
+      <section class="certifications">
+        <h2>{certified.heading}</h2>
+        <ul>
+          {activeCerts.map(({ name, issued, expires, url }) => (
+            <li>
+              {url ? (
+                <a href={url} rel="noopener noreferrer" referrerpolicy="no-referrer">
+                  {name}
+                </a>
+              ) : (
+                <span>{name}</span>
+              )}
+              <span class="when">
+                {formatMonth(issued)}
+                {expires && `, valid to ${formatMonth(expires)}`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
+    <footer class="contact" id="contact">
+      <h2>{contact.heading}</h2>
+      <a class="email" href={mailto}>{contact.email}</a>
+      <ul>
+        {contact.links.map(({ label, url }) => (
+          <li>
+            <a href={url} rel="noopener noreferrer" referrerpolicy="no-referrer">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </footer>
+  </div>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" aria-label="Close photo">Close</button>
+      <figure class="lightbox-figure">
+        <picture class="lightbox-picture">
+          <source class="lightbox-avif" type="image/avif" />
+          <source class="lightbox-webp" type="image/webp" />
+          <img class="lightbox-img" alt="" />
+        </picture>
+        <figcaption class="lightbox-caption note"></figcaption>
+      </figure>
+    </div>
+  </dialog>
+</Layout>

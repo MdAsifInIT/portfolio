@@ -183,31 +183,26 @@ export const projects = [
   },
 ];
 
-export const team = { heading: 'With the team' };
-
-export const teamPhotos = [
-  {
-    photo: {
+export const team = {
+  heading: 'With the team',
+  photos: [
+    {
       file: 'christmas-selfie',
       alt: 'Asif taking a selfie with about 30 colleagues, a Christmas tree and decorations in the office',
       caption: 'Christmas on our floor. I had the longest arm.',
     },
-  },
-  {
-    photo: {
+    {
       file: 'diwali-team',
       alt: 'Asif and five colleagues holding red gift boxes under strings of marigolds and a Happy Diwali banner',
       caption: "Diwali, and the garlands you've been scrolling past",
     },
-  },
-  {
-    photo: {
+    {
       file: 'aarohan-group',
       alt: 'Asif and four others on the Aarohan stage, three of them holding cloth gift bags',
       caption: 'After the Aarohan masterclass',
     },
-  },
-];
+  ],
+};
 
 export const certified = { heading: 'Certified in' };
 

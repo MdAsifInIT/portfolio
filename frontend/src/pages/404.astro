@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { notFound, site } from '../../content/site.js';
+import { basePath } from '../../lib/urls.js';
+---
+
+<Layout title={`${notFound.title}, ${site.name}`}>
+  <main class="not-found">
+    <h1>{notFound.heading}</h1>
+    <p>{notFound.text}</p>
+    <a class="button" href={`${basePath}/`}>{notFound.homeLink}</a>
+  </main>
+</Layout>

@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import test from 'node:test';
-import { certifications, projects, roles, talks, events, teamPhotos, hero } from '../content/site.js';
+import sharp from 'sharp';
+import { certifications, events, hero, projects, roles, talks, team } from '../content/site.js';
 import { countMonths, formatPeriod, isValidOn, todayInIndia } from '../lib/dates.js';
 
+const ROOT = new URL('..', import.meta.url).pathname;
+const PHOTOS_DIR = join(ROOT, 'src/assets/photos');
 const role = (title) => roles.find((r) => r.title === title);
 const ai102 = certifications.find((c) => c.name.includes('AI-102'));
 
@@ -48,12 +52,34 @@ test('private projects have no URL field, public ones link to GitHub', () => {
   }
 });
 
-test('every photo has a file and alt text', () => {
-  const files = readdirSync(new URL('../photos', import.meta.url));
-  const used = [hero, ...roles, ...talks, ...events, ...projects, ...teamPhotos].flatMap((x) => x.photos ?? x.photo ?? []);
+test('every photo has a master file and alt text', () => {
+  const files = readdirSync(PHOTOS_DIR);
+  const used = [hero, ...roles, ...talks, ...events, ...projects, team].flatMap((x) => x.photos ?? x.photo ?? []);
   assert.equal(used.length, 15);
   for (const photo of used) {
-    assert.ok(files.includes(`${photo.file}.jpg`), photo.file);
+    const hasFile = files.includes(`${photo.file}.jpg`) || files.includes(`${photo.file}.png`);
+    assert.ok(hasFile, `Missing master photo for ${photo.file}`);
     assert.ok(photo.alt.length > 10, photo.file);
   }
+});
+
+test('source photos and share.jpg contain zero EXIF, ICC, XMP, or IPTC metadata', async () => {
+  const photoFiles = readdirSync(PHOTOS_DIR)
+    .filter((f) => /\.(jpe?g|png)$/i.test(f))
+    .map((f) => join(PHOTOS_DIR, f));
+  const sharePath = join(ROOT, 'public/share.jpg');
+  assert.equal(photoFiles.length, 15, 'Expected 15 master photos');
+
+  for (const filePath of [...photoFiles, sharePath]) {
+    const meta = await sharp(filePath).metadata();
+    assert.equal(meta.exif, undefined, `EXIF found in ${filePath}`);
+    assert.equal(meta.icc, undefined, `ICC profile found in ${filePath}`);
+    assert.equal(meta.xmp, undefined, `XMP metadata found in ${filePath}`);
+    assert.equal(meta.iptc, undefined, `IPTC metadata found in ${filePath}`);
+  }
+
+  const shareMeta = await sharp(sharePath).metadata();
+  assert.equal(shareMeta.width, 1200);
+  assert.equal(shareMeta.height, 630);
+  assert.equal(shareMeta.isProgressive, true, 'share.jpg must be progressive JPEG');
 });
