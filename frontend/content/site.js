@@ -163,7 +163,7 @@ export const projects = [
   },
   {
     name: 'PokeSwitch',
-    text: 'Shuts down Docker, WSL2 and the GPU when you need your laptop’s memory and battery back.',
+    text: "Shuts down Docker, WSL2 and the GPU when you need your laptop's memory and battery back.",
     url: 'https://github.com/MdAsifInIT/pokeswitch',
   },
   {

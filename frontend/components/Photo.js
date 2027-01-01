@@ -17,9 +17,9 @@ export function Photo({ photo, eager = false }) {
   );
 }
 
-export function CaptionedPhoto({ photo, className }) {
+export function CaptionedPhoto({ photo }) {
   return (
-    <figure className={className}>
+    <figure>
       <Photo photo={photo} />
       {photo.caption && <figcaption className="note">{photo.caption}</figcaption>}
     </figure>

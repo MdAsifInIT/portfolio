@@ -122,7 +122,7 @@ function Stage() {
             <Occasion {...talk} />
           </article>
         ))}
-        {events.map((event) => {
+        {events.flatMap((event) => {
           const [mainPhoto, ...otherPhotos] = event.photos;
           return [
             <article key={event.name}>
