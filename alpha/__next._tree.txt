@@ -3,4 +3,4 @@
 :HL["/portfolio/alpha/_next/static/media/970c428219233a3d-s.p.2c-43iqdh9ttx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/portfolio/alpha/_next/static/media/e82758f72e0d9782-s.p.19hdfmp4b5xuy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/portfolio/alpha/_next/static/media/aarohan-podium.20fd-5lw-1zve.jpg","image",{"fetchPriority":"high"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"uDJtvoORYgzCdnTTdWVHp"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"yVG-8Cu0neIHsYs-VWKlT"}
