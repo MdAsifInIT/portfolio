@@ -1,5 +1,0 @@
-1:"$Sreact.fragment"
-2:I[39756,["/portfolio/alpha/_next/static/chunks/158myu8e_yme3.js"],"default"]
-3:I[37457,["/portfolio/alpha/_next/static/chunks/158myu8e_yme3.js"],"default"]
-:HL["/portfolio/alpha/_next/static/chunks/3ygpiwxsvaf4d.css","style"]
-0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/portfolio/alpha/_next/static/chunks/3ygpiwxsvaf4d.css","precedence":"next"}],["$","script","script-0",{"src":"/portfolio/alpha/_next/static/chunks/158myu8e_yme3.js","async":true}]],["$","html",null,{"lang":"en","className":"anek_latin_6ef5b8ff-module__JzAuPq__variable kalam_7abab44c-module__LoHOLa__variable","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[["$","main",null,{"className":"not-found","children":[["$","h1",null,{"children":"This page doesn't exist."}],["$","p",null,{"children":"The address may be wrong, or the page was on the old site."}],["$","a",null,{"className":"button","href":"/portfolio/alpha/","children":"Go to the home page"}]]}],[]]}]}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"yVG-8Cu0neIHsYs-VWKlT"}
