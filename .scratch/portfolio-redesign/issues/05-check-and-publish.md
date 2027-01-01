@@ -1,7 +1,7 @@
 # Check and publish to alpha
 
 Type: task
-Status: ready-for-agent
+Status: resolved
 Blocked by: 04
 
 Build with `NEXT_PUBLIC_BASE_PATH=/portfolio/alpha` and serve it from that path, because missing images only show up there.
@@ -15,3 +15,7 @@ Ask Gemini Neon (Medium) to review the finished diff and screenshots against the
 - Photos checked at full size: no readable badges, no "Internal" marking, no students, and no readable text on laptop screens.
 - Committed to `alpha`, pushed, the GitHub Action passes, and https://mdasifinit.github.io/portfolio/alpha/ shows the new site with its photos.
 - `https://mdasifinit.github.io/portfolio/` is unchanged.
+
+## Comments
+
+Published to `/portfolio/alpha/` on 1 January 2027. LinkedIn blocks automated browsers, so its link still needs a check by hand.
