@@ -1,7 +1,7 @@
 # Finish metadata, accessibility and speed
 
 Type: task
-Status: ready-for-agent
+Status: resolved
 Blocked by: 03
 
 Add the title, description, canonical URL, favicon, share image and a matching 404 page. Meet the quality bar in the spec.

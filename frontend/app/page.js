@@ -17,6 +17,22 @@ import {
   work,
 } from '../content/site.js';
 import { countMonths, formatMonth, formatPeriod, isValidOn, todayInIndia } from '../lib/dates.js';
+import { absoluteUrl } from '../lib/urls.js';
+
+// Set here and not in the layout, so the 404 page doesn't claim to be the home page.
+export const metadata = {
+  alternates: { canonical: absoluteUrl('/') },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    siteName: site.name,
+    url: absoluteUrl('/'),
+    title: site.title,
+    description: site.description,
+    images: [{ url: absoluteUrl('/share.jpg'), width: 1200, height: 630, alt: site.shareImageAlt }],
+  },
+  twitter: { card: 'summary_large_image' },
+};
 
 const mailto = `mailto:${contact.email}`;
 
