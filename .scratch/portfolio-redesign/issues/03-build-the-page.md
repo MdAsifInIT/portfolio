@@ -1,7 +1,7 @@
 # Build the page
 
 Type: task
-Status: ready-for-agent
+Status: resolved
 Blocked by: 02
 
 Build `photo-journal` in this order: header and hero, journey, talks and events, work, team photos, certifications, contact.

@@ -1,0 +1,607 @@
+:root {
+  --marigold: #f9b418;
+  --maroon: #5a0e26;
+  --pink-text: #b82268;
+  --pink-wash: #f6d3e1;
+  --leaf: #1e5a3c;
+  --ink: #2b0a14;
+  --page: 1440px;
+  /* Side padding that also keeps content to --page on wide screens. */
+  --gutter: max(clamp(20px, 5vw, 80px), (100% - var(--page)) / 2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font: 400 19px/1.5 var(--font-anek), sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--maroon);
+  outline-offset: 4px;
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2 {
+  font-stretch: 78%;
+  font-weight: 750;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  color: var(--maroon);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(56px, 8.3vw, 128px);
+}
+
+h2 {
+  font-size: clamp(52px, 7vw, 104px);
+}
+
+h3 {
+  font-size: 28px;
+  font-stretch: 88%;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+/* Handwritten captions, places and dates */
+.note {
+  margin-top: 10px;
+  font: 400 19px/1.3 var(--font-kalam), cursive;
+  color: var(--maroon);
+}
+
+.when {
+  font-weight: 600;
+  color: var(--pink-text);
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  padding: 10px 18px;
+  background: var(--maroon);
+  color: #fff;
+  font-weight: 600;
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.flower-defs {
+  position: absolute;
+}
+
+/* Header and hero */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding: 24px var(--gutter) 0;
+  background: var(--marigold);
+  font-weight: 600;
+}
+
+.site-header a {
+  padding: 4px 0;
+  text-decoration: none;
+}
+
+.site-header a:hover {
+  text-decoration: underline;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 30px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  gap: 56px;
+  align-items: end;
+  padding: 52px var(--gutter) 0;
+  background: var(--marigold);
+}
+
+.hero-text {
+  padding-bottom: 80px;
+}
+
+.hero-text p {
+  max-width: 31em;
+  margin: 30px 0;
+  font-size: 23px;
+  line-height: 1.42;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  font-weight: 700;
+}
+
+.button {
+  padding: 14px 24px;
+  background: var(--maroon);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--ink);
+}
+
+/* The photo hangs over the edge of the marigold. */
+.hero-photo {
+  margin-bottom: -64px;
+}
+
+.hero-photo img {
+  aspect-ratio: 1 / 1.02;
+  object-position: 58% 50%;
+}
+
+/* Journey */
+
+.journey {
+  padding: 130px var(--gutter) 110px;
+}
+
+.lead {
+  max-width: 36em;
+  margin-top: 22px;
+  font-size: 22px;
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: 0.9fr 0.9fr 1.1fr 1.25fr 0.95fr;
+  gap: 34px;
+  margin-top: 64px;
+  border-top: 5px solid var(--leaf);
+}
+
+.garland {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  padding-left: 4px;
+}
+
+.garland svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin-bottom: -7px;
+}
+
+.role p {
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 1.42;
+}
+
+.role .when {
+  margin-top: 4px;
+}
+
+.role figure {
+  margin-top: 22px;
+}
+
+.role img {
+  height: 230px;
+}
+
+.role [data-photo='school-award'] {
+  object-position: 50% 30%;
+}
+
+.role [data-photo='first-days-canteen'] {
+  height: 300px;
+  object-position: 50% 40%;
+}
+
+.role [data-photo='volunteering'] {
+  height: 210px;
+  object-position: 50% 60%;
+}
+
+.role [data-photo='devday-team'] {
+  height: 330px;
+  object-position: 50% 75%;
+}
+
+/* Talks and events */
+
+.stage {
+  padding: 110px var(--gutter);
+  background: var(--maroon);
+  color: #fff;
+}
+
+.stage h2,
+.stage .note {
+  color: var(--marigold);
+}
+
+.main-talk {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 64px;
+  align-items: end;
+  margin-top: 56px;
+}
+
+.main-talk img {
+  height: 720px;
+  object-position: 50% 20%;
+}
+
+.main-talk h3 {
+  font-size: 44px;
+}
+
+.main-talk p {
+  max-width: 30em;
+  margin-top: 14px;
+  font-size: 21px;
+}
+
+.main-talk blockquote {
+  max-width: 19em;
+  margin-bottom: 44px;
+  font: 400 34px/1.3 var(--font-kalam), cursive;
+}
+
+.occasions {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+  margin-top: 84px;
+}
+
+.occasions img {
+  height: 380px;
+}
+
+.occasions h3 {
+  margin-top: 18px;
+}
+
+.occasions p {
+  margin-top: 8px;
+}
+
+[data-photo='blackbelt-group'] {
+  object-position: 50% 20%;
+}
+
+[data-photo='devday-portrait'] {
+  object-position: 50% 35%;
+}
+
+/* Work */
+
+.work {
+  padding: 120px var(--gutter);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 52px;
+  align-items: center;
+  margin-top: 56px;
+}
+
+.project h3 {
+  font-size: 44px;
+}
+
+.project p {
+  margin-top: 14px;
+  font-size: 20px;
+}
+
+.screenshot {
+  padding: 44px 44px 0;
+  background: var(--marigold);
+}
+
+.screenshot img {
+  height: 390px;
+  object-position: left top;
+}
+
+.project:nth-of-type(even) {
+  grid-template-columns: 1fr 1.5fr;
+}
+
+.project:nth-of-type(even) .screenshot {
+  order: 1;
+  background: var(--pink-wash);
+}
+
+.work .code {
+  font-weight: 600;
+  color: var(--leaf);
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 64px;
+  margin-top: 72px;
+}
+
+.project-list li {
+  padding: 22px 0;
+  border-top: 2px solid var(--marigold);
+}
+
+.project-list p {
+  margin-top: 4px;
+}
+
+/* Team photos */
+
+.team {
+  padding: 0 var(--gutter) 120px;
+}
+
+.team-photos {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 28px;
+  margin-top: 48px;
+}
+
+.team-photos figure:first-child {
+  grid-row: span 2;
+}
+
+.team-photos img {
+  height: 280px;
+}
+
+.team-photos [data-photo='christmas-selfie'] {
+  height: 640px;
+}
+
+.team-photos [data-photo='diwali-team'] {
+  object-position: 50% 70%;
+}
+
+.team-photos [data-photo='aarohan-group'] {
+  object-position: 50% 30%;
+}
+
+/* Certifications */
+
+.certifications {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 56px;
+  padding: 0 var(--gutter) 120px;
+}
+
+.certifications h2 {
+  font-size: 60px;
+}
+
+.certifications ul {
+  display: grid;
+  gap: 12px;
+  font-size: 20px;
+}
+
+.certifications li {
+  display: grid;
+  grid-template-columns: 1fr 12em;
+  gap: 30px;
+}
+
+.certifications a {
+  text-decoration-thickness: 1px;
+}
+
+/* Contact */
+
+.contact {
+  padding: 100px var(--gutter) 44px;
+  background: var(--marigold);
+}
+
+.contact .email {
+  display: inline-block;
+  margin: 28px 0 64px;
+  font-size: clamp(28px, 4.2vw, 60px);
+  font-stretch: 82%;
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+.contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  font-weight: 600;
+}
+
+/* Below this width the garlands hang beside their role instead of above it. */
+@media (max-width: 1100px) {
+  .roles {
+    grid-template-columns: 1fr;
+    gap: 46px;
+    margin-top: 44px;
+    border: 0;
+  }
+
+  .role {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+  }
+
+  .garland {
+    margin: 0;
+    padding: 0;
+    border-top: 4px solid var(--leaf);
+  }
+
+  .garland svg {
+    width: 24px;
+    height: 24px;
+    margin-bottom: -6px;
+  }
+
+  .role figure {
+    max-width: 520px;
+  }
+
+  /* The crop is wider here, so move it up to keep everyone's head in. */
+  .role [data-photo='devday-team'] {
+    object-position: 50% 52%;
+  }
+
+  /* A narrow crop would cut off Asif, who is on the right. */
+  .team-photos [data-photo='christmas-selfie'] {
+    object-position: 85% 50%;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero,
+  .main-talk,
+  .occasions,
+  .project,
+  .project:nth-of-type(even),
+  .project-list,
+  .team-photos,
+  .certifications {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .project-list {
+    gap: 0;
+  }
+
+  .site-header nav {
+    gap: 14px;
+    font-size: 16px;
+  }
+
+  .hero {
+    padding-top: 40px;
+  }
+
+  .hero-text {
+    padding-bottom: 0;
+  }
+
+  .hero-text p {
+    font-size: 20px;
+  }
+
+  .hero-photo {
+    margin-bottom: -44px;
+  }
+
+  .journey,
+  .stage,
+  .work {
+    padding-top: 84px;
+    padding-bottom: 84px;
+  }
+
+  .main-talk img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .main-talk blockquote {
+    font-size: 27px;
+  }
+
+  .project:nth-of-type(even) .screenshot {
+    order: 0;
+  }
+
+  .screenshot {
+    padding: 22px 22px 0;
+  }
+
+  .screenshot img {
+    height: 230px;
+  }
+
+  .team-photos [data-photo='christmas-selfie'] {
+    height: 320px;
+  }
+
+  .certifications ul {
+    gap: 14px;
+    font-size: 18px;
+  }
+
+  .certifications li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
