@@ -1,7 +1,7 @@
 # Add content and photos
 
 Type: task
-Status: ready-for-agent
+Status: resolved
 Blocked by: 01
 
 Put every fact from the spec in `frontend/content/site.js`. Copy the photos the page uses from `docs/redesign/photos/` to `frontend/photos/`. Leave the originals, because the mockup links to them. They are already within the size limit.
